@@ -38,4 +38,5 @@ public sealed class OpcionesSettings
     public bool ExportarDesconocidos { get; set; }
     public bool Estricto { get; set; }
     public string? LayoutsExtraPath { get; set; }
+    public bool ExportarRechazosCsv { get; set; } = true;
 }

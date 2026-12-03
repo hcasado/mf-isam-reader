@@ -9,9 +9,9 @@ public static class SqlColumnTypeMapper
     {
         return field.FieldType switch
         {
-            LegacyFieldType.Alphanumeric => options.UseNvarchar ? $"nvarchar({field.Length})" : $"varchar({field.Length})",
-            LegacyFieldType.DisplayNumeric when options.Tipo1ComoTexto => options.UseNvarchar ? $"nvarchar({field.Length})" : $"varchar({field.Length})",
-            LegacyFieldType.DisplayNumeric => $"decimal({Math.Max(field.Length, field.Decimals + 1)},{field.Decimals})",
+            LegacyFieldType.Alphanumeric => TextType(options, field.Length),
+            LegacyFieldType.DisplayNumeric when options.Tipo1ComoTexto => TextType(options, field.Length),
+            LegacyFieldType.DisplayNumeric => $"decimal({Math.Max(1, Math.Max(field.Length, (int)field.Decimals + 1))},{Math.Max(0, (int)field.Decimals)})",
             LegacyFieldType.UnsignedBinary when field.Length == 1 => "tinyint",
             LegacyFieldType.UnsignedBinary when field.Length == 2 => "int",
             LegacyFieldType.UnsignedBinary when field.Length == 4 => "bigint",
@@ -24,5 +24,11 @@ public static class SqlColumnTypeMapper
             LegacyFieldType.BinaryTime => "time(2)",
             _ => "varbinary(100)"
         };
+    }
+
+    private static string TextType(DecodeOptions options, int length)
+    {
+        var size = Math.Max(1, length);
+        return options.UseNvarchar ? $"nvarchar({size})" : $"varchar({size})";
     }
 }

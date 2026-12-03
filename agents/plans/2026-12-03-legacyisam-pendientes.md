@@ -1,8 +1,8 @@
 ---
 title: LegacyIsam — cierre de alcance vs especificación
-status: proposed
+status: in-progress
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 summary: Plan para completar exportación SQL, CSV, layouts extra, auditoría, streaming y documentación verificada contra BasePruebas.
 ---
 
@@ -14,18 +14,18 @@ La solución **LegacyIsam** (.NET 10) compila y **20 tests** pasan sobre muestra
 
 ### 1. Exportación SQL completa (`exportar`)
 
-- [ ] `src/LegacyIsam.Cli/Program.cs` — orquestar carga por archivo con try/catch, continuar con el siguiente archivo si falla.
-- [ ] `src/LegacyIsam.SqlServer/SqlExportService.cs` — transacción por archivo (`BeginTransaction` / commit / rollback).
-- [ ] Nuevo `src/LegacyIsam.SqlServer/CargaLogWriter.cs` — insertar filas en `[esquema]._CargaLog` (Leidos, Cargados, Rechazados, Borrados, Sistema, Inicio, Fin, Error).
-- [ ] Nuevo `src/LegacyIsam.SqlServer/RechazosWriter.cs` — bulk o batch insert a `[esquema]._Rechazos` + opción CSV en `artifacts/rechazos/`.
-- [ ] `src/LegacyIsam.Core/Export/FacExportEngine.cs` — exponer estadísticas (`FacScanStatistics`) al caller sin materializar todos los `DecodedRecord` cuando no haga falta.
-- [ ] Post-carga: `SELECT COUNT(*)` por tabla y comparar con conteo leído; log warning si difiere.
-- [ ] Modo `Destino.Modo`: `Append` vs `Recrear` (hoy DDL sí distingue; carga debe evitar duplicados en Append o documentar comportamiento).
+- [x] `src/LegacyIsam.Cli/Program.cs` — orquestar carga por archivo con try/catch, continuar con el siguiente archivo si falla.
+- [x] `src/LegacyIsam.SqlServer/SqlExportService.cs` — transacción por archivo (`BeginTransaction` / commit / rollback).
+- [x] Nuevo `src/LegacyIsam.SqlServer/CargaLogWriter.cs` — insertar filas en `[esquema]._CargaLog` (Leidos, Cargados, Rechazados, Borrados, Sistema, Inicio, Fin, Error).
+- [x] Nuevo `src/LegacyIsam.SqlServer/RechazosWriter.cs` — bulk o batch insert a `[esquema]._Rechazos` + opción CSV en `artifacts/rechazos/`.
+- [x] `src/LegacyIsam.Core/Export/FacExportEngine.cs` — exponer estadísticas (`FacScanStatistics`) al caller sin materializar todos los `DecodedRecord` cuando no haga falta.
+- [x] Post-carga: `SELECT COUNT(*)` por tabla y comparar con conteo leído; log warning si difiere.
+- [x] Modo `Destino.Modo`: `Append` vs `Recrear` (hoy DDL sí distingue; carga debe evitar duplicados en Append o documentar comportamiento).
 
 ### 2. Streaming y memoria
 
-- [ ] Sustituir `.ToList()` en `Program.cs` (`exportar`) por pipeline: `IAsyncEnumerable<DecodedRecord>` o enumerador reutilizable para `SqlBulkCopy`.
-- [ ] `src/LegacyIsam.SqlServer/DecodedRecordDataReader.cs` — soportar origen streaming (no `IEnumerator` sobre lista ya cargada).
+- [x] Sustituir `.ToList()` en `Program.cs` (`exportar`) por pipeline: `IAsyncEnumerable<DecodedRecord>` o enumerador reutilizable para `SqlBulkCopy`.
+- [x] `src/LegacyIsam.SqlServer/DecodedRecordDataReader.cs` — soportar origen streaming (no `IEnumerator` sobre lista ya cargada).
 - [ ] Opcional: `BufferedStream` / lectura por bloques en `IndexedFacReader` para `.fac` muy grandes (spec §7).
 
 ### 3. Comando `csv`
@@ -63,9 +63,9 @@ La solución **LegacyIsam** (.NET 10) compila y **20 tests** pasan sobre muestra
 
 ### 8. Tests de negocio (§5)
 
-- [ ] `tests/LegacyIsam.Tests/Ac1hDecodeTests.cs` — Numero `00000078`, `ImporteTotal` 795047.50, fechas/horas, CAICAE.
-- [ ] `tests/LegacyIsam.Tests/Ac1dChainTests.cs` — cadena Unico/Siguiente, variantes 3/4/5, coherencia 719500 + IVA.
-- [ ] `tests/LegacyIsam.Tests/ActivDecodeTests.cs` — `CodigoActiv`, `Nombre` CP850.
+- [x] `tests/LegacyIsam.Tests/Ac1hDecodeTests.cs` — Numero `00000078`, `ImporteTotal` 795047.50, fechas/horas, CAICAE.
+- [x] `tests/LegacyIsam.Tests/Ac1dChainTests.cs` — cadena Unico/Siguiente, variantes 3/4/5, coherencia 719500 + IVA.
+- [x] `tests/LegacyIsam.Tests/ActivDecodeTests.cs` — `CodigoActiv`, `Nombre` CP850.
 - [ ] Tests de integración SQL opcionales con trait `Category=Integration` (BD temporal, migración solo DDL del exportador).
 
 ### 9. Empaquetado y versión

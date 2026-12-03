@@ -79,7 +79,7 @@ public sealed class FacExportEngine
             IEnumerable<PhysicalRecord> physicalRecords;
             try
             {
-                physicalRecords = seq.EnumerateRecords(stream, layoutLen, validateCrlf: settings.Opciones.Estricto, stats).ToList();
+                physicalRecords = seq.EnumerateRecords(stream, layoutLen, validateCrlf: settings.Opciones.Estricto, stats);
             }
             catch (InvalidDataException ex)
             {

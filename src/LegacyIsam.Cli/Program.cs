@@ -109,19 +109,14 @@ exportar.SetHandler(async () =>
             continue;
         }
 
-        var stats = new FacScanStatistics();
-        var rejects = new List<RejectEntry>();
-        var rows = engine.ReadFile(fac, table, period, periodDate, settings, stats, rejects, CancellationToken.None).ToList();
-        if (rows.Count == 0)
+        try
         {
-            continue;
+            await sql.LoadFacFileAsync(settings, table, engine, fac, name, period, periodDate, CancellationToken.None);
         }
-
-        var variant = table.Variants.First(v => v.Variant == rows[0].Variant);
-        var tableName = ExportTableName.GetSqlTableName(table, variant, settings.Opciones);
-        var columns = rows[0].Columns.Keys.ToList();
-        await sql.BulkInsertAsync(settings.Destino.ConnectionString, settings.Destino.Esquema, tableName, columns, rows, settings.Destino.BatchSize, CancellationToken.None);
-        Log.Information("Cargado {Count} filas de {File} en {Table}", rows.Count, name, tableName);
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Se omite {File} tras error de carga", name);
+        }
     }
 });
 

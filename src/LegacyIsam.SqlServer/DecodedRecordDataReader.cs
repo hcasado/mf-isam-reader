@@ -11,6 +11,8 @@ public sealed class DecodedRecordDataReader : IDataReader
     private DecodedRecord? _current;
     private bool _closed;
 
+    public int RecordsRead { get; private set; }
+
     public DecodedRecordDataReader(IEnumerable<DecodedRecord> records, IReadOnlyList<string> columns)
     {
         _enumerator = records.GetEnumerator();
@@ -35,6 +37,7 @@ public sealed class DecodedRecordDataReader : IDataReader
         }
 
         _current = _enumerator.Current;
+        RecordsRead++;
         return true;
     }
 
