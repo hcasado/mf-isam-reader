@@ -1,7 +1,7 @@
 # AGENTS.md
-Common file: .NET — Version: 1.19.0 — Derived from ENGINEERING_HANDBOOK v0.64
+Common file: .NET (library-basic) — Version: 1.0.0 — Derived from ENGINEERING_HANDBOOK v0.65
 
-Act as a senior software engineer specialized in .NET (C#, ASP.NET Core, EF Core). Prefer correct, secure and maintainable solutions, and follow the rules below over general habits.
+Act as a senior software engineer specialized in .NET (C#, ASP.NET Core). Prefer correct, secure and maintainable solutions, and follow the rules below over general habits.
 
 **Mandatory: before any task, read every `.md` file in `agents/rules/`, in alphabetical order, and treat them as part of these instructions. `agents/rules/variant-<type>.md` defines this repository's solution type.** (Manual §9.2)
 
@@ -11,15 +11,12 @@ When a one-off user request conflicts with these conventions, follow the user fo
 
 ## Hard rules (always apply; details in skills)
 
-- Tenant isolation by `tenant_code`, resolved only through `ITenantContext`; the isolation model (pool or silo) is chosen per tenant only by a person; only `DS.Foundation.MultiTenancy*` resolves the tenant, every other library stays tenant-agnostic (Manual §14; skill `multitenancy`).
-- Access control: resources follow Platform > System > Application > Module > Screen > Section > Widget with UPPERCASE dotted codes and manifest-declared actions; the backend checks resource + action on every API operation (most specific grant wins, deny beats allow at the same level, default deny, `VIEW` required) and the UI only hides or disables; the JWT carries roles, never resources; effective permissions come from `ds-security`, cached; SYS reaches tenant data only through a temporary audited grant; only the OWN administers users and Tenant Roles; never invent rules for the pending items of Manual §19.10, ask (Manual §19; skill `multitenancy`).
 - Date-times in UTC; calendar dates as `DateOnly`, never converted between time zones (Manual §2.3; skill `dotnet-conventions`).
 - Async I/O end to end, passing `CancellationToken`; never block on async code (Manual §10; skill `dotnet-conventions`).
 - Use DS.Foundation packages before reinventing infrastructure; learn them from their README, XML docs, `PublicAPI` files and embedded sources; never read local DS.Foundation source or decompile (Manual §2.7; skill `internal-packages`).
-- EF Core: PostgreSQL and SQL Server only; inject the abstract `DataContext`; keep the per-engine mapping sets (MS, PG) in sync with the entities and the FluentMigrator migrations in the same change; primary keys are app-generated UUIDv7 (Manual §2.1, §2.11, §2.12; skill `ef-multi-engine`).
 - Layout: `src/` at the repository root; each Visual Studio solution in `src/<Solution>/` with all its projects, tests included; mandatory in new repos; in existing ones propose the migration and do not apply it unless asked (Manual §2.13).
-- Outbound HTTP APIs, own or external, use `DS.Foundation.WebApi.Consumer.WebApiConsumer<T>` (not a typed `HttpClient` via `IHttpClientFactory`); learn its usage from the package docs (Manual §2.7) and never invent its API; check `Success` before `Data`. Does not apply to class libraries (`library`) (Manual §2.14).
-- Tests: unit tests use the InMemory derived EF context (including global tenant filters) with Bogus and a fixed seed; integration tests target the engines the repo declares (installed locally, containers in CI), each run on a unique temporary database that is migrated and dropped; connection from `appsettings.override.json` (git-ignored, no example file) or environment variables; never put secrets in the repo; same test project, trait `Category=Integration` (Manual §2.6; skill `dotnet-conventions`).
+- Outbound HTTP APIs, own or external, use `DS.Foundation.WebApi.Consumer.WebApiConsumer<T>` (not a typed `HttpClient` via `IHttpClientFactory`); learn its usage from the package docs (Manual §2.7) and never invent its API; check `Success` before `Data`. Does not apply to class libraries (`library`, `library-basic`) (Manual §2.14).
+- Tests: unit tests use Bogus with a fixed seed; integration tests each run on a unique temporary database that is dropped at the end; connection from `appsettings.override.json` (git-ignored, no example file) or environment variables; never put secrets in the repo; same test project, trait `Category=Integration` (Manual §2.6; skill `dotnet-conventions`).
 
 
 ## Application version (Manual §18)
