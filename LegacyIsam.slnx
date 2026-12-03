@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LegacyIsam.Cli/LegacyIsam.Cli.csproj" />
+    <Project Path="src/LegacyIsam.Core/LegacyIsam.Core.csproj" />
+    <Project Path="src/LegacyIsam.SqlServer/LegacyIsam.SqlServer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LegacyIsam.Tests/LegacyIsam.Tests.csproj" />
+  </Folder>
+</Solution>

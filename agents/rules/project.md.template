@@ -1,0 +1,13 @@
+<!-- TEMPLATE Version: 1.0.0 — Derived from Manual §20. Copy to agents/rules/project.md ONLY when the repository has none; never overwrite an existing project.md (add the Parameters section by hand instead). Mandatory when the repository uses rsc-brain or has docs/product/. Delete this comment after copying. -->
+# Project: {{REPOSITORY_NAME}}
+
+## Parameters (Manual §20)
+
+- `BRAIN_SLUG`: `{{BRAIN_SLUG}}` (remove this line if the repository does not use rsc-brain)
+- `PRODUCT_TOPIC_PREFIX`: `{{PRODUCT_TOPIC_PREFIX}}` (brain topic prefix for product capabilities; only with `docs/product/`)
+- Docs folders present: `docs/product/` {{yes|no}}; `docs/technical/` {{yes|no}}; `docs/decisiones/` {{yes|no}}
+- Deviations from master rules: `agents/rules/repo-exceptions.md`
+
+## Technical context
+
+What the repository is, its pieces, hard stops, the rules and skills index, and how to build and run it locally. Technical context only; product behavior belongs in `docs/product/` (Manual §17.1).

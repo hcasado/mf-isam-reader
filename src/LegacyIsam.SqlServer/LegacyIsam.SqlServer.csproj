@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LegacyIsam.SqlServer</RootNamespace>
+    <AssemblyName>LegacyIsam.SqlServer</AssemblyName>
+    <Description>SQL Server DDL and SqlBulkCopy export for LegacyIsam</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LegacyIsam.Core\LegacyIsam.Core.csproj" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+</Project>
